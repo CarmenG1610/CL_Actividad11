@@ -1,0 +1,65 @@
+{% extends 'revista_umg/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Título + Botón de navegación -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-person-plus-fill"></i> Registrar Nuevo Usuario
+        </h2>
+        <a href="{% url 'lista_usuarios' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-people"></i> Ver Usuarios
+        </a>
+    </div>
+
+    <!-- Tarjeta principal -->
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <!-- Nombre -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nombre:</label>
+                    {{ form.nombre }}
+                </div>
+
+                <!-- Apellido -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Apellido:</label>
+                    {{ form.apellido }}
+                </div>
+
+                <!-- Correo -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Correo:</label>
+                    {{ form.correo }}
+                </div>
+
+                <!-- Teléfono -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Teléfono:</label>
+                    {{ form.telefono }}
+                </div>
+
+                <!-- Tipo de usuario -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tipo de usuario:</label>
+                    {{ form.tipo_usuario }}
+                </div>
+
+                <!-- Botón -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+                        <i class="bi bi-save"></i> Guardar Usuario
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ICONOS BOOTSTRAP (si no los tienes aún) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'home/base.html' %}
+
+
+   {% block titulo %}
+      <h1>Listado de datos</h1>
+        {% endblock %}
+   {% block contenido %}
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+            </tr>
+            <tr>
+                <td>Carmen</td>
+                <td>Lopez</td>
+                <td>28</td>
+            </tr>
+            <tr>
+                <td>Juan</td>
+                <td>Lopez</td>
+                <td>20</td>
+            </tr>
+        </table>
+        <a href="{% url 'home' %}">volver al inicio</a>
+         {% endblock %}
+   

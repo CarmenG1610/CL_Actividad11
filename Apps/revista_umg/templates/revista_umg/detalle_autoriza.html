@@ -1,0 +1,13 @@
+{% extends "revista_umg/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h3 class="card-title">Detalle Estudiante Autorizador</h3>
+            <p><strong>Nombre:</strong> {{ estudiante.nombre }}</p>
+            <p><strong>Apellido:</strong> {{ estudiante.apellido }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

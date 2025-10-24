@@ -1,0 +1,37 @@
+{% extends 'revista_umg/base.html' %}
+
+{% block title %}Detalle de Publicación{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h3 class="card-title">{{ publicacion.titulo }}</h3>
+            <p class="card-text">{{ publicacion.contenido }}</p>
+            <p class="text-muted">
+                Publicado por: <strong>{{ publicacion.estudiante_publicador }}</strong><br>
+                Autorizado por: <strong>{{ publicacion.estudiante_autoriza }}</strong><br>
+                <small>{{ publicacion.fecha_creacion|date:"d M Y" }}</small>
+            </p>
+        </div>
+
+        {% if publicacion.comentarios.all %}
+        <div class="card-footer">
+            <h6>Comentarios:</h6>
+            <ul class="list-unstyled mb-0">
+                {% for comentario in publicacion.comentarios.all %}
+                    <li><strong>{{ comentario.estudiante }}:</strong> {{ comentario.contenido }}</li>
+                {% empty %}
+                    <li>No hay comentarios.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="mt-3">
+        <a href="{% url 'publicaciones' %}" class="btn btn-secondary">⬅ Volver al listado</a>
+        <a href="{% url 'editar_publicacion' publicacion.id %}" class="btn btn-warning">✏ Editar publicación</a>
+    </div>
+</div>
+{% endblock %}

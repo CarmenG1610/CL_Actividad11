@@ -1,0 +1,57 @@
+{% extends 'revista_umg/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <div class="card shadow-lg border-0 rounded-4 mb-5" style="background-color: #f9f7ff;">
+        <div class="card-body py-5">
+            <h1 class="fw-bold mb-3">Bienvenido a la Revista UMG</h1>
+            <p class="text-muted mb-4">Explora nuestras noticias, artículos y publicaciones académicas.</p>
+            <a href="{% url 'publicaciones' %}" class="btn btn-lila btn-lg me-3 px-4"><i class="bi bi-journal-text"></i> Ver Publicaciones</a>
+            <a href="{% url 'estudiantes' %}" class="btn btn-secondary btn-lg px-4"><i class="bi bi-mortarboard-fill"></i> Ver Estudiantes</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body text-center">
+                    <h5 class="fw-semibold">Agregar Publicación</h5>
+                    <p class="text-muted">Crea un nuevo artículo para la revista.</p>
+                    <a href="{% url 'nueva_publicacion' %}" class="btn btn-success">Agregar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body text-center">
+                    <h5 class="fw-semibold">Agregar Estudiante Publicador</h5>
+                    <p class="text-muted">Registra un estudiante que pueda publicar artículos.</p>
+                    <a href="{% url 'nuevo_publicador' %}" class="btn btn-primary">Agregar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body text-center">
+                    <h5 class="fw-semibold">Agregar Estudiante Autoriza</h5>
+                    <p class="text-muted">Registra un estudiante que autorice publicaciones.</p>
+                    <a href="{% url 'nuevo_autoriza' %}" class="btn btn-dark">Agregar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body text-center">
+                    <h5 class="fw-semibold">Agregar Comentario</h5>
+                    <p class="text-muted">Permite comentar alguna publicación existente.</p>
+                    <a href="{% url 'nuevo_comentario' %}" class="btn btn-info text-white">Agregar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

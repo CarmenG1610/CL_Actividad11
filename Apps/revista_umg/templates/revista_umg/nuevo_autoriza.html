@@ -1,0 +1,15 @@
+{% extends 'revista_umg/base.html' %}
+
+{% block title %}Nuevo Estudiante Autoriza{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Agregar Estudiante Autoriza</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'estudiantes' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

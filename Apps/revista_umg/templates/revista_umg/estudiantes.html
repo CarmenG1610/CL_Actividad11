@@ -1,0 +1,76 @@
+{% extends 'revista_umg/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Estudiantes</h2>
+        <p class="text-muted">Listado de estudiantes que participan en la revista académica.</p>
+    </div>
+
+    <div class="text-center mb-4">
+        <a href="{% url 'nuevo_publicador' %}" class="btn btn-lila me-2"><i class="bi bi-person-plus"></i> Agregar Publicador</a>
+        <a href="{% url 'nuevo_autoriza' %}" class="btn btn-lila"><i class="bi bi-person-check"></i> Agregar Autoriza</a>
+    </div>
+
+    <div class="row">
+        <!-- Estudiantes que autorizan -->
+        <div class="col-12 col-md-6 mb-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient" style="background: linear-gradient(90deg,#8e6bff,#6b52e0); color:white;">
+                    <h5 class="mb-0"><i class="bi bi-shield-check"></i> Estudiantes que Autorizan</h5>
+                </div>
+                <div class="card-body">
+                    {% if estudiantes_autoriza %}
+                        <div class="row g-3">
+                            {% for e in estudiantes_autoriza %}
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                                        <div class="card-body text-center">
+                                            <h6 class="fw-semibold">{{ e.nombre }} {{ e.apellido }}</h6>
+                                            <p class="text-muted small mb-2">Creado: {{ e.fecha_creacion|date:"d M Y" }}</p>
+                                            <a href="{% url 'detalle_autoriza' e.id %}" class="btn btn-info btn-sm text-white"><i class="bi bi-eye"></i> Ver</a>
+                                            <a href="{% url 'editar_autoriza' e.id %}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Editar</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-center text-muted">No hay estudiantes registrados aún.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Estudiantes publicadores -->
+        <div class="col-12 col-md-6 mb-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient" style="background: linear-gradient(90deg,#8e6bff,#6b52e0); color:white;">
+                    <h5 class="mb-0"><i class="bi bi-journal-text"></i> Estudiantes Publicadores</h5>
+                </div>
+                <div class="card-body">
+                    {% if estudiantes_publicador %}
+                        <div class="row g-3">
+                            {% for e in estudiantes_publicador %}
+                                <div class="col-12 col-md-6">
+                                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                                        <div class="card-body text-center">
+                                            <h6 class="fw-semibold">{{ e.nombre }} {{ e.apellido }}</h6>
+                                            <p class="text-muted small mb-2">Creado: {{ e.fecha_creacion|date:"d M Y" }}</p>
+                                            <a href="{% url 'detalle_publicador' e.id %}" class="btn btn-info btn-sm text-white"><i class="bi bi-eye"></i> Ver</a>
+                                            <a href="{% url 'editar_publicador' e.id %}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Editar</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-center text-muted">No hay estudiantes registrados aún.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
